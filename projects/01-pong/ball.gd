@@ -36,7 +36,8 @@ func _physics_process(delta: float) -> void:
 			var paddle_length = ball_collider.paddle_Size
 			var ball_postion = self.postion.y
 			var paddle_postion = ball_collider.postion.y
-			var top_section = paddle_postion - ((paddle_length / 2) * 0.25)
+			var top_section_limit = paddle_postion - ((paddle_length / 2) * 0.25)
+			var bottom_section_limit = paddle_postion + ((paddle_length / 2) * 0.25)
 			
 			print("This is the paddle size " + str(paddle_length))
 			number_of_bounces.paddle_hit = number_of_bounces.paddle_hit + 1
