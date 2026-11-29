@@ -196,6 +196,25 @@ GDScript reminds me alot of python, which i have used in work / generated a lot 
 
 > 💬 Counter bug: the wall lines run on every collision, paddle or not, so a paddle hit counts as a wall hit too and adds 2 to the total. Check that wall + paddle = total.
 - Fixed: was missing the `else`. Counters add up now. Milestone 2 ✅
+- 6:52 PM, Milestone 3 plan: reach into the paddle's ColorRect from the ball for its height, split it into 3 zones (up / middle / down).
+
+> 💬 Two notes. (1) The paddle script already computes its height in `_ready()`. Asking the paddle for it beats the ball digging into the paddle's child nodes, which breaks if the paddle's node tree changes. (2) Three zones is a valid arcade design, but the spec wants the angle to be a *continuous* function of the offset (centre ≈ 0°, edges ≈ ±max). Three zones gives only 3 angles. Try it as a stepping stone if it helps, then go continuous.
+- Q: why is the collision on my paddle off?
+
+> 💬 Shapes line up in the scene files (paddle shape is only 0.5 px off-centre). Suspects: the paddle moves by setting `position` directly, which teleports it into the ball instead of being stopped by it; and the clamp runs *before* the move, so the paddle can overshoot the edge for a frame. Also spotted: the Ball instance in Main overrides `script` and has `speed = null`.
+- It was the 0.5 px offset I could see.
+
+> 💬 Cause: resizing a shape by dragging one edge handle moves its centre by half the change, and 145 is odd, so the centre lands on a half pixel. Fix: set the CollisionShape2D's Position back to (0, 0) in the Inspector; prefer even sizes (e.g. 144) so half-height is a whole pixel.
+- At (0, 0) it's offset at the top instead.
+
+> 💬 So the data matched and the *drawing* didn't: a ColorRect edge at -72.5 gets rounded to a whole pixel when drawn, the shape outline doesn't. The 0.5 was just moving the mismatch around. Real fix: even height (144) on both, offsets ±72.
+- Changed paddle height to 144: shape and visual line up now. Lesson: keep sizes even, centres at 0.
+
+**2026-11-27**
+- Q: how does `ball.gd` read a variable from `paddle.gd`?
+
+> 💬 The variable lives on the paddle *instance*, not the file. `get_collider()` returns a handle to that instance, so its member vars are a dot away. No autocomplete because the handle is typed as plain `Object`; `class_name` + a cast fixes that (stretch).
+- Ball reads the paddle's height off the collider now; prints 144.
 
 ---
 

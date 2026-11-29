@@ -1,11 +1,11 @@
 # Lesson 04 · Paddle Collisions & Bounce Angles
 
-> **Session goal:** Turn the bouncing ball into real Pong: paddles that return it at angles depending on where it hit, with per-hit speed-up, intentional collision layers, and no sticking. **Time:** ~2 h. **Builds on:** Lesson 03 (Ball scene, walls, reflection).
+> **Session goal:** Turn the bouncing ball into real Pong: paddles that return it at angles depending on where it hit, with per-hit speed-up, intentional collision layers, and no sticking. **Time:** ~2 h. **Builds on:** Lesson 03 (Ball scene, walls, `bounce()`).
 
 ## Concepts
 
 ### 1. Knowing *what* you hit
-`move_and_collide` hands you a collision with a `collider`: the object you touched. Right now your ball treats every contact the same (reflect off the normal). Paddles need different treatment from walls, so the ball must classify the thing it hit. Options:
+`move_and_collide` hands you a collision with a `collider`: the object you touched. Right now your ball treats every contact the same (`bounce()` off the normal). Paddles need different treatment from walls, so the ball must classify the thing it hit. Options:
 
 - **Groups.** Tag nodes (editor Node dock → Groups, or from code) and ask the collider whether it belongs to one. Cheap, decoupled: the ball doesn't need to know the Paddle's class.
 - **Type checks.** Test whether the collider is an instance of a particular script class (needs a `class_name` on the script). Tighter coupling; fails silently if you rename things.
@@ -43,7 +43,7 @@ What you're building is a **mapping**: *contact point on the paddle* → *outgoi
 - The left paddle must send the ball right and the right paddle left. Where does that sign come from?
 - Where does the ball's *speed* go during all this? (Lesson 03 kept direction and speed separate for exactly this moment.)
 
-Notice you are **not** reflecting off the normal for paddles; you're *overwriting* the direction using the offset. That's the "arcade physics" trick: a lie that plays better than the truth. Consider why the reflect result would feel bad on a flat paddle (every hit would be a pure horizontal flip, so the rally never changes).
+Notice you are **not** using `bounce()` off the normal for paddles; you're *overwriting* the direction using the offset. That's the "arcade physics" trick: a lie that plays better than the truth. Consider why a mirror bounce (what your walls do with `bounce()`) would feel bad on a flat paddle: it only flips the horizontal part of the velocity, so the angle set at the serve never changes for the whole rally. (Don't confuse it with `Vector2.reflect()`, which mirrors across a *line* rather than off a normal.)
 
 The angle-to-vector step reuses the tool from the serve in Lesson 03. Mapping one range onto another is linear interpolation, and `@GlobalScope` has more than one function for it.
 
@@ -107,7 +107,7 @@ Fill in that table *on paper first*. Ask: what must the ball collide with? What 
 
 ## Milestones
 
-1. **Plain paddle bounce.** Make the ball bounce off paddles with the same reflect-style response as the walls. Make sure paddles exist with proper collision shapes.
+1. **Plain paddle bounce.** Make the ball bounce off paddles with the same `bounce()` response as the walls. Make sure paddles exist with proper collision shapes.
    ✅ Done when: the ball bounces off both paddles in a live game and never passes through them at normal speed.
    `git commit -m "Ball bounces off paddles"`
 
@@ -238,13 +238,13 @@ Project Settings → Layer Names → 2D Physics to name layers; the Collision se
 
 ## Stretch Goals
 
-1. **Side-hit handling.** If the ball strikes the *top or bottom edge* of a paddle (normal is vertical), decide on a sensible behaviour: a plain reflect, or ignore the angle override. Document your choice.
+1. **Side-hit handling.** If the ball strikes the *top or bottom edge* of a paddle (normal is vertical), decide on a sensible behaviour: a plain `bounce()`, or ignore the angle override. Document your choice.
 2. **Paddle influence.** Let the paddle's own motion at the moment of contact nudge the outgoing angle (the collision exposes the collider's velocity; check whether that is populated for your paddle type and why).
 3. **Layer assertions.** Write a tiny debug check in `_ready` that prints a warning if the ball's mask doesn't include the paddle or wall layers. A startup config lint, in your own words.
 4. **Tuning panel.** Expose max angle, speed-up amount and cap together as a small group of exported vars (see `@export_group`) and tune the game feel using only the Inspector while it runs.
 
 ## Reflection
 
-1. Why does overwriting the direction on a paddle hit (instead of reflecting) make for better gameplay? What would a pure reflection do to rally dynamics?
+1. Why does overwriting the direction on a paddle hit (instead of using `bounce()`) make for better gameplay? What would a plain `bounce()` do to rally dynamics?
 2. Which mechanism did you use to tell paddles from walls, and what is its biggest weakness? Under what change would it silently break?
 3. Describe in your own words how the double-hit bug arises, and which defence you used. Fill in your layers/masks table and say which pairs you chose *not* to let interact, and why.

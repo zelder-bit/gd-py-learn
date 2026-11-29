@@ -12,6 +12,9 @@ var number_of_bounces = {
 	"total" : 0
 }
 
+func get_paddle_angle(Object) -> void:
+	pass
+
 func _ready() -> void:
 	var ball_direction : Vector2
 	var left_or_right = randi_range(0,1)
@@ -30,11 +33,18 @@ func _physics_process(delta: float) -> void:
 	if ball_collision:
 		var ball_collider = ball_collision.get_collider()
 		if (ball_collider.is_in_group("paddle")):
+			var paddle_length = ball_collider.paddle_Size
+			var ball_postion = self.postion.y
+			var paddle_postion = ball_collider.postion.y
+			var top_section = paddle_postion - ((paddle_length / 2) * 0.25)
+			
+			print("This is the paddle size " + str(paddle_length))
 			number_of_bounces.paddle_hit = number_of_bounces.paddle_hit + 1
 			number_of_bounces.total = number_of_bounces.total + 1
 		else:
 			number_of_bounces.wall_hit = number_of_bounces.wall_hit + 1
 			number_of_bounces.total	= number_of_bounces.total + 1
+			
 		#keep velocity on bounce:
 		ball_velocity = ball_velocity.bounce(ball_collision.get_normal())
 		
