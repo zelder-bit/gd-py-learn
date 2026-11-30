@@ -11,12 +11,12 @@ var number_of_bounces = {
 	"wall_hit" : 0,
 	"total" : 0
 }
+var ball_direction : Vector2
 
 func get_paddle_angle(Object) -> void:
 	pass
 
 func _ready() -> void:
-	var ball_direction : Vector2
 	var left_or_right = randi_range(0,1)
 	if left_or_right == 0:
 		ball_direction = Vector2.from_angle(deg_to_rad(randf_range(125, 235)))
@@ -38,6 +38,24 @@ func _physics_process(delta: float) -> void:
 			var paddle_position = ball_collider.position.y
 			var top_section_limit = paddle_position - ((paddle_length / 2) * 0.25)
 			var bottom_section_limit = paddle_position + ((paddle_length / 2) * 0.25)
+			#left paddle
+			if ((ball_position < top_section_limit) && self.position.x < (get_viewport_rect().size.x / 2)):
+				ball_direction = Vector2.from_angle(deg_to_rad(-45))
+				ball_velocity = ball_direction * speed
+			elif ((ball_position > bottom_section_limit) && self.position.x < (get_viewport_rect().size.x / 2)):
+				ball_direction = Vector2.from_angle(deg_to_rad(45))
+				ball_velocity = ball_direction * speed
+			#right paddle
+			elif ((ball_position < top_section_limit) && self.position.x > (get_viewport_rect().size.x / 2)):
+				ball_direction = Vector2.from_angle(deg_to_rad(-135))
+				ball_velocity = ball_direction * speed
+			elif ((ball_position > bottom_section_limit) && self.position.x > (get_viewport_rect().size.x / 2)):
+				ball_direction = Vector2.from_angle(deg_to_rad(135))
+				ball_velocity = ball_direction * speed
+			else:
+				ball_velocity = ball_velocity.bounce(ball_collision.get_normal())
+				
+			
 			
 			print("This is the paddle size " + str(paddle_length))
 			number_of_bounces.paddle_hit = number_of_bounces.paddle_hit + 1
@@ -45,9 +63,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			number_of_bounces.wall_hit = number_of_bounces.wall_hit + 1
 			number_of_bounces.total	= number_of_bounces.total + 1
+			ball_velocity = ball_velocity.bounce(ball_collision.get_normal())
 			
 		#keep velocity on bounce:
-		ball_velocity = ball_velocity.bounce(ball_collision.get_normal())
+		# ball_velocity = ball_velocity.bounce(ball_collision.get_normal())
 		
 		#print / debug shit
 		print("This is the ball_collider variable: " + str(ball_collider))
