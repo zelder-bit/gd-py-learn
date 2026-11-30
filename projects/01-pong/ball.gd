@@ -16,6 +16,12 @@ var ball_direction : Vector2
 func get_paddle_angle(Object) -> void:
 	pass
 
+func get_left_or_right_padd():
+	if (self.position.x <(get_viewport_rect().size.x / 2)):
+		return "left"
+	else:
+		return "right"
+
 func _ready() -> void:
 	var left_or_right = randi_range(0,1)
 	if left_or_right == 0:
@@ -38,20 +44,22 @@ func _physics_process(delta: float) -> void:
 			var paddle_position = ball_collider.position.y
 			var top_section_limit = paddle_position - ((paddle_length / 2) * 0.25)
 			var bottom_section_limit = paddle_position + ((paddle_length / 2) * 0.25)
+			var left_or_right = get_left_or_right_padd()
 			#left paddle
-			if ((ball_position < top_section_limit) && self.position.x < (get_viewport_rect().size.x / 2)):
+			if ((ball_position < top_section_limit) && left_or_right == "left"):
 				ball_direction = Vector2.from_angle(deg_to_rad(-45))
 				ball_velocity = ball_direction * speed
-			elif ((ball_position > bottom_section_limit) && self.position.x < (get_viewport_rect().size.x / 2)):
+			elif ((ball_position > bottom_section_limit) && left_or_right == "left"):
 				ball_direction = Vector2.from_angle(deg_to_rad(45))
 				ball_velocity = ball_direction * speed
 			#right paddle
-			elif ((ball_position < top_section_limit) && self.position.x > (get_viewport_rect().size.x / 2)):
+			elif ((ball_position < top_section_limit) && left_or_right == "right"):
 				ball_direction = Vector2.from_angle(deg_to_rad(-135))
 				ball_velocity = ball_direction * speed
-			elif ((ball_position > bottom_section_limit) && self.position.x > (get_viewport_rect().size.x / 2)):
+			elif ((ball_position > bottom_section_limit) && left_or_right == "right"):
 				ball_direction = Vector2.from_angle(deg_to_rad(135))
 				ball_velocity = ball_direction * speed
+			#both middle
 			else:
 				ball_velocity = ball_velocity.bounce(ball_collision.get_normal())
 				
