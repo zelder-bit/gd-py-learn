@@ -16,8 +16,8 @@ var ball_direction : Vector2
 func get_paddle_angle(Object) -> void:
 	pass
 
-func get_left_or_right_padd():
-	if (self.position.x <(get_viewport_rect().size.x / 2)):
+func get_left_or_right_padd() -> String:
+	if (self.position.x < (get_viewport_rect().size.x / 2)):
 		return "left"
 	else:
 		return "right"
