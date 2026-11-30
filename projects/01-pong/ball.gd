@@ -44,6 +44,7 @@ func _physics_process(delta: float) -> void:
 			paddle_consecutive += 1
 			
 			var paddle_length = ball_collider.paddle_Size
+			var paddle_width = ball_collider.size().x
 			var ball_position = self.position.y
 			var paddle_position = ball_collider.position.y
 			var top_section_limit = paddle_position - ((paddle_length / 2) * 0.25)
@@ -53,42 +54,43 @@ func _physics_process(delta: float) -> void:
 			if (hit_history.size() > 1):
 				last_hit = hit_history[(hit_history.size() - 1)]
 			
+			
 			#left paddle
 			if ((ball_position < top_section_limit) && left_or_right == "left"):
 				ball_direction = Vector2.from_angle(deg_to_rad(-45))
-				if (last_hit != "left"):
+				if (last_hit != "left" && speed < 600):
 					speed += 50
 				ball_velocity = ball_direction * speed
 				hit_history.append("left")
 			elif ((ball_position > bottom_section_limit) && left_or_right == "left"):
 				ball_direction = Vector2.from_angle(deg_to_rad(45))
-				if (last_hit != "left"):
+				if (last_hit != "left" && speed < 600):
 					speed += 50
 				ball_velocity = ball_direction * speed
 				hit_history.append("left")
 			elif (left_or_right == "left"):
 				ball_direction = ball_collision.get_normal()
-				if (last_hit != "left"):
+				if (last_hit != "left" && speed < 600):
 					speed += 50
 				ball_velocity = ball_direction * speed
 				hit_history.append("left")
 			#right paddle
 			elif ((ball_position < top_section_limit) && left_or_right == "right"):
 				ball_direction = Vector2.from_angle(deg_to_rad(-135))
-				if (last_hit != "right"):
+				if (last_hit != "right" && speed < 600):
 					speed += 50
 				ball_velocity = ball_direction * speed
 				hit_history.append("right")
 			elif ((ball_position > bottom_section_limit) && left_or_right == "right"):
 				ball_direction = Vector2.from_angle(deg_to_rad(135))
-				if (last_hit != "right"):
+				if (last_hit != "right" && speed < 600):
 					speed += 50
 				ball_velocity = ball_direction * speed
 				hit_history.append("right")
 			#right middle
 			else:
 				ball_direction = ball_collision.get_normal()
-				if (last_hit != "right"):
+				if (last_hit != "right" && speed < 600):
 					speed += 50
 				ball_velocity = ball_direction * speed
 				hit_history.append("right")
