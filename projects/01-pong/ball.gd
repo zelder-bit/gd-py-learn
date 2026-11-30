@@ -16,7 +16,7 @@ var ball_direction : Vector2
 func get_paddle_angle(Object) -> void:
 	pass
 
-func get_left_or_right_padd() -> String:
+func get_left_or_right_paddle() -> String:
 	if (self.position.x < (get_viewport_rect().size.x / 2)):
 		return "left"
 	else:
@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 			var paddle_position = ball_collider.position.y
 			var top_section_limit = paddle_position - ((paddle_length / 2) * 0.25)
 			var bottom_section_limit = paddle_position + ((paddle_length / 2) * 0.25)
-			var left_or_right = get_left_or_right_padd()
+			var left_or_right = get_left_or_right_paddle()
 			#left paddle
 			if ((ball_position < top_section_limit) && left_or_right == "left"):
 				ball_direction = Vector2.from_angle(deg_to_rad(-45))
