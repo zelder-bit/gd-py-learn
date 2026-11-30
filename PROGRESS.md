@@ -3,7 +3,7 @@
 ## Status
 | Module | Track | Status | Started | Reviewed |
 |---|---|---|---|---|
-| 01 · Pong | Godot | 🟢 In progress (Lesson 04 next) | 2026-10-20 | |
+| 01 · Pong | Godot | 🟢 In progress (Lesson 04 underway) | 2026-10-20 | |
 | 02 · Log Analyzer CLI | Python | 🔒 Locked (unlocks after Module 1 review) | | |
 | 03 · Snake | Godot | 🔒 | | |
 | 04 · System Monitor TUI | Python | 🔒 | | |
@@ -215,6 +215,21 @@ GDScript reminds me alot of python, which i have used in work / generated a lot 
 
 > 💬 The variable lives on the paddle *instance*, not the file. `get_collider()` returns a handle to that instance, so its member vars are a dot away. No autocomplete because the handle is typed as plain `Object`; `class_name` + a cast fixes that (stretch).
 - Ball reads the paddle's height off the collider now; prints 144.
+
+**2026-11-29**
+
+> 💬 Logged from today's session and commits (through `83458ec`). Code was read, not run, by me.
+>
+> - Right-paddle zones broke the left paddle: separate `if`s, with the `else` belonging only to the last one. An `if`/`elif`/`else` chain fixed it (you confirmed in game).
+> - Moved the "which side?" check into `get_left_or_right_paddle() -> String`. A rename missed one call site; searching the project for the old name catches that.
+> - Added speed-up: +50 when the hitting side changes, tracked in `hit_history`. Middle hits now leave along the collision normal.
+>
+> **Milestones:** 1 ✅ · 2 ✅ · 3 in progress (zones give fixed angles; spec wants a continuous angle from the hit offset, with an exported max) · 4 in progress (no cap yet; the 50 isn't exported) · 5 not started · 6 not stress-tested.
+>
+> **Open items:**
+> - `hit_history.size() > 1` skips the lookup when there is exactly one entry.
+> - The Ball instance in `main.tscn` sets `speed = 150.0`, which overrides the script default of 200.
+> - `paddle_consecutive` and `get_paddle_angle()` are unused.
 
 ---
 
