@@ -231,6 +231,19 @@ GDScript reminds me alot of python, which i have used in work / generated a lot 
 > - The Ball instance in `main.tscn` sets `speed = 150.0`, which overrides the script default of 200.
 > - `paddle_consecutive` and `get_paddle_angle()` are unused.
 
+**2026-12-06**
+
+Collision layers (milestone 5), from my paper table, with masks as set in the editor:
+
+| Body | Layer | Mask |
+|------|-------|------|
+| Ball | 1 `ball` | 2 `paddles`, 3 `walls` |
+| Paddle | 2 `paddles` | none |
+| Walls | 3 `walls` | none |
+
+- Paper had paddle and walls masking 1 (ball). Set to none in the editor: the ball does the colliding, and a paddle masking the ball gets blocked when pushed into it.
+- Negative test: unticked paddles from the ball mask, ball passed through both paddles and still bounced off walls. Restored it.
+
 ---
 
 ## Questions for Review

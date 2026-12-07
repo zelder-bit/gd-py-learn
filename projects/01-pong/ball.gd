@@ -52,8 +52,26 @@ func _physics_process(delta: float) -> void:
 			var hit_offset = (ball_position - paddle_position) / (paddle_length / 2)
 			hit_offset = clampf(hit_offset,-1,1)
 			
+			var top_hit : bool
+			var bottom_hit : bool
 			
-			if (left_or_right == "left" && ball_velocity.x < 0):
+			if (ball_position < (paddle_position - (paddle_length / 2))):
+				top_hit = true
+			elif (ball_position > (paddle_position + (paddle_length / 2))):
+				bottom_hit = true
+			
+			
+			if (left_or_right == "left" && (top_hit == true || bottom_hit == true)):
+				if (last_hit != "left" && speed < max_speed):
+					speed += speed_increase
+					speed = minf(speed, max_speed)
+				hit_history.append("left")
+				if (top_hit == true):
+					ball_direction = (Vector2.from_angle(deg_to_rad(-max_angle)))
+				else:
+					ball_direction = (Vector2.from_angle(deg_to_rad(max_angle)))
+					ball_direction.x = ball_direction.x * (-1)
+			elif (left_or_right == "left" && ball_velocity.x < 0):
 				if (last_hit != "left" && speed < max_speed):
 					speed += speed_increase
 					speed = minf(speed, max_speed)
@@ -66,6 +84,16 @@ func _physics_process(delta: float) -> void:
 				hit_history.append("left")
 				ball_direction = (Vector2.from_angle(deg_to_rad(max_angle * hit_offset)))
 				ball_direction.x = ball_direction.x * (-1)
+			elif (left_or_right == "right" && (top_hit == true || bottom_hit == true)):
+				if (last_hit != "right" && speed < max_speed):
+					speed += speed_increase
+					speed = minf(speed, max_speed)
+				hit_history.append("right")
+				if (top_hit == true):
+					ball_direction = (Vector2.from_angle(deg_to_rad(max_angle)))
+				else:
+					ball_direction = (Vector2.from_angle(deg_to_rad(max_angle)))
+					ball_direction.x = ball_direction.x * (-1)
 			elif (left_or_right == "right" && ball_velocity.x > 0):
 				if (last_hit != "right" && speed < max_speed):
 					speed += speed_increase
@@ -73,7 +101,7 @@ func _physics_process(delta: float) -> void:
 				hit_history.append("right")
 				ball_direction = (Vector2.from_angle(deg_to_rad(max_angle * hit_offset)))
 				ball_direction.x = ball_direction.x * (-1)
-			else:
+			elif (left_or_right == "right" && ball_velocity.x < 0):
 				if (last_hit != "right" && speed < max_speed):
 					speed += speed_increase
 					speed = minf(speed, max_speed)
@@ -91,8 +119,8 @@ func _physics_process(delta: float) -> void:
 			number_of_bounces.total	= number_of_bounces.total + 1
 			ball_velocity = ball_velocity.bounce(ball_collision.get_normal())
 		
-		#print / debug shit
-		print("This is the ball_collider variable: " + str(ball_collider))
+		# print / debug shit
+		# print("This is the ball_collider variable: " + str(ball_collider))
 		print("Counter: Paddle # " + str(number_of_bounces.paddle_hit) + 
 			" Wall # " + str(number_of_bounces.wall_hit) + 
 			" Total # " + str(number_of_bounces.total))
