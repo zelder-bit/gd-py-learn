@@ -129,15 +129,3 @@ func _physics_process(delta: float) -> void:
 		print("Counter: Paddle # " + str(number_of_bounces.paddle_hit) + 
 			" Wall # " + str(number_of_bounces.wall_hit) + 
 			" Total # " + str(number_of_bounces.total))
-		
-	
-
-
-func _on_left_goal_body_entered(body: Node2D) -> void:
-	respawn_ball()
-	pass # Replace with function body.
-
-
-func _on_right_goal_body_entered(body: Node2D) -> void:
-	respawn_ball()
-	pass # Replace with function body.

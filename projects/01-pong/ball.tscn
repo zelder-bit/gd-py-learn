@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dfrmjb1wdlf7s"]
 
+[ext_resource type="Script" uid="uid://bdhkhlrvxwpve" path="res://ball.gd" id="1_x8fbi"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ccrku"]
 size = Vector2(40, 40)
 
 [node name="Ball" type="CharacterBody2D" unique_id=1576427354]
 collision_mask = 6
+script = ExtResource("1_x8fbi")
 
 [node name="ball_shape" type="ColorRect" parent="." unique_id=923900899]
 offset_left = -20.0
