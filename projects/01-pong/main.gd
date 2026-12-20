@@ -1,7 +1,7 @@
 extends Node2D
-signal player_scored(which_player: String)
+signal player_scored(whole_scoreboard: Dictionary)
 
-var score_board = {
+var score_board: Dictionary[String, int] = {
 	'player1' : 0,
 	'player2' : 0
 }
@@ -14,10 +14,9 @@ func _ready() -> void:
 func _on_goal_made(which_goal: String) -> void:
 	if (which_goal == 'right'):
 		score_board.player1 += 1
-		player_scored.emit('Player1')
 	else:
 		score_board.player2 += 1
-		player_scored.emit('Player2')
+	player_scored.emit(score_board.duplicate())
 	print('This is the ' + which_goal + ' goal!')
 	print(score_board)
 	$Ball.respawn_ball()

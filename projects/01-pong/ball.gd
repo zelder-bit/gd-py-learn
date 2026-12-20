@@ -6,7 +6,7 @@ extends CharacterBody2D
 @export_range(100, 4000, 50) var max_speed := 600.0
 @export_range(10, 100, 5) var speed_increase := 50.0
 
-var initial_speed : int
+var initial_speed : float
 var ball_collision : KinematicCollision2D
 var ball_velocity : Vector2
 var number_of_bounces = {
