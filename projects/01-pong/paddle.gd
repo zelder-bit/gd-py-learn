@@ -22,7 +22,6 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	
 	position.y = clampf(position.y, top_height, bottom_height)
 	if (Input.is_action_pressed(up_action)):
 		var paddle_velocity = (Vector2.UP * speed)

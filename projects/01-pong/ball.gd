@@ -23,13 +23,18 @@ func get_left_or_right_paddle() -> String:
 	else:
 		return "right"
 
-func _ready() -> void:
+func respawn_ball() -> void:
+	set_global_position(Vector2(970.0,447.0))
 	var left_or_right = randi_range(0,1)
 	if left_or_right == 0:
 		ball_direction = Vector2.from_angle(deg_to_rad(randf_range(125, 235)))
 	else:
 		ball_direction = Vector2.from_angle(deg_to_rad(randf_range(-55, 55)))
 	ball_velocity = ball_direction * speed
+
+
+func _ready() -> void:
+	respawn_ball()
 	print("This initial Vector2 of ball_velocity is " + str(ball_velocity))
 	print("Initial Angle is: " + str(rad_to_deg(ball_direction.angle())))
 	
@@ -126,3 +131,13 @@ func _physics_process(delta: float) -> void:
 			" Total # " + str(number_of_bounces.total))
 		
 	
+
+
+func _on_left_goal_body_entered(body: Node2D) -> void:
+	respawn_ball()
+	pass # Replace with function body.
+
+
+func _on_right_goal_body_entered(body: Node2D) -> void:
+	respawn_ball()
+	pass # Replace with function body.

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://v68mfv0p8kvq"]
+
+[ext_resource type="Script" uid="uid://pxjnfrp26pxi" path="res://goal.gd" id="1_6k3qi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccrku"]
+size = Vector2(1484, 126)
+
+[node name="goal" type="Area2D" unique_id=457481134]
+collision_layer = 8
+script = ExtResource("1_6k3qi")
+
+[node name="goal_color" type="ColorRect" parent="." unique_id=1570508961]
+offset_left = -742.0
+offset_top = -63.0
+offset_right = 742.0
+offset_bottom = 63.0
+
+[node name="goal_collision" type="CollisionShape2D" parent="." unique_id=456541638]
+shape = SubResource("RectangleShape2D_ccrku")

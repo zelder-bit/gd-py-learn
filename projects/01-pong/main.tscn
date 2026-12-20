@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dwwa3gegcb0we" path="res://paddle.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dfrmjb1wdlf7s" path="res://ball.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bdhkhlrvxwpve" path="res://ball.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://v68mfv0p8kvq" path="res://goal.tscn" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://pxjnfrp26pxi" path="res://goal.gd" id="6_7mycd"]
 
 [node name="Main" type="Node2D" unique_id=109650123]
 
@@ -29,10 +31,15 @@ max_speed = 2000.0
 [node name="wall_2" parent="." unique_id=1099104541 instance=ExtResource("1_1bvp3")]
 position = Vector2(1051, 1145)
 
-[node name="wall_3" parent="." unique_id=1325486283 instance=ExtResource("1_1bvp3")]
-position = Vector2(-65, 488)
-rotation = 1.5707964
+[node name="left_goal" parent="." unique_id=457481134 instance=ExtResource("5_lquwl")]
+position = Vector2(-63, 523)
+rotation = -1.5707964
+script = ExtResource("6_7mycd")
 
-[node name="wall_4" parent="." unique_id=272087245 instance=ExtResource("1_1bvp3")]
-position = Vector2(1985, 406)
-rotation = 1.5707964
+[node name="right_goal" parent="." unique_id=60233611 instance=ExtResource("5_lquwl")]
+position = Vector2(1983, 523)
+rotation = -1.5707964
+script = ExtResource("6_7mycd")
+
+[connection signal="body_entered" from="left_goal" to="Ball" method="_on_left_goal_body_entered"]
+[connection signal="body_entered" from="right_goal" to="Ball" method="_on_right_goal_body_entered"]
