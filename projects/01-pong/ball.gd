@@ -55,9 +55,9 @@ func _physics_process(delta: float) -> void:
 			var top_hit : bool
 			var bottom_hit : bool
 			
-			if (ball_position < (paddle_position - (paddle_length / 2))):
+			if ((ball_position + ($ball_shape.size.y / 2)) < (paddle_position - (paddle_length / 2))):
 				top_hit = true
-			elif (ball_position > (paddle_position + (paddle_length / 2))):
+			elif ((ball_position - ($ball_shape.size.y / 2)) > (paddle_position + (paddle_length / 2))):
 				bottom_hit = true
 			
 			
@@ -68,9 +68,9 @@ func _physics_process(delta: float) -> void:
 				hit_history.append("left")
 				if (top_hit == true):
 					ball_direction = (Vector2.from_angle(deg_to_rad(-max_angle)))
+					print("This is from TOP HIT")
 				else:
 					ball_direction = (Vector2.from_angle(deg_to_rad(max_angle)))
-					ball_direction.x = ball_direction.x * (-1)
 			elif (left_or_right == "left" && ball_velocity.x < 0):
 				if (last_hit != "left" && speed < max_speed):
 					speed += speed_increase

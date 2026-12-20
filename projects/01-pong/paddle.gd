@@ -9,6 +9,9 @@ var paddle_Size
 var screen_Size
 var top_height
 var bottom_height
+var up_speed
+var down_speed
+var paddle_collision : KinematicCollision2D
 
 func _ready() -> void:
 	screen_Size = get_viewport_rect().size
@@ -21,8 +24,13 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	
 	position.y = clampf(position.y, top_height, bottom_height)
 	if (Input.is_action_pressed(up_action)):
-		position += delta * (Vector2.UP * speed)
+		var paddle_velocity = (Vector2.UP * speed)
+		paddle_collision = move_and_collide(paddle_velocity * delta)
 	if (Input.is_action_pressed(down_action)):
-		position += delta * (Vector2.DOWN * speed)
+		var paddle_velocity = (Vector2.DOWN * speed)
+		paddle_collision = move_and_collide(paddle_velocity * delta)
+		
+	
