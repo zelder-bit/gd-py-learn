@@ -6,7 +6,7 @@ extends CharacterBody2D
 @export_range(100, 4000, 50) var max_speed := 600.0
 @export_range(10, 100, 5) var speed_increase := 50.0
 
-
+var initial_speed : int
 var ball_collision : KinematicCollision2D
 var ball_velocity : Vector2
 var number_of_bounces = {
@@ -24,16 +24,18 @@ func get_left_or_right_paddle() -> String:
 		return "right"
 
 func respawn_ball() -> void:
+	speed = initial_speed
 	set_global_position(Vector2(970.0,447.0))
 	var left_or_right = randi_range(0,1)
 	if left_or_right == 0:
 		ball_direction = Vector2.from_angle(deg_to_rad(randf_range(125, 235)))
 	else:
 		ball_direction = Vector2.from_angle(deg_to_rad(randf_range(-55, 55)))
-	ball_velocity = ball_direction * speed
+	ball_velocity = ball_direction * initial_speed
 
 
 func _ready() -> void:
+	initial_speed = speed
 	respawn_ball()
 	print("This initial Vector2 of ball_velocity is " + str(ball_velocity))
 	print("Initial Angle is: " + str(rad_to_deg(ball_direction.angle())))
