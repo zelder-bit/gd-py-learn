@@ -9,8 +9,6 @@ var paddle_Size
 var screen_Size
 var top_height
 var bottom_height
-var up_speed
-var down_speed
 var paddle_collision : KinematicCollision2D
 
 func _ready() -> void:
