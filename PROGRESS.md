@@ -3,7 +3,7 @@
 ## Status
 | Module | Track | Status | Started | Reviewed |
 |---|---|---|---|---|
-| 01 · Pong | Godot | 🟢 In progress (Lesson 04 underway) | 2026-10-20 | |
+| 01 · Pong | Godot | 🟢 In progress (Lesson 05 next) | 2026-10-20 | |
 | 02 · Log Analyzer CLI | Python | 🔒 Locked (unlocks after Module 1 review) | | |
 | 03 · Snake | Godot | 🔒 | | |
 | 04 · System Monitor TUI | Python | 🔒 | | |
@@ -15,7 +15,7 @@
 - [x] Lesson 01 · Editor, scene tree & GDScript basics
 - [x] Lesson 02 · Input & paddles
 - [x] Lesson 03 · The ball: velocity & wall bounces
-- [ ] Lesson 04 · Paddle collisions & bounce angles
+- [x] Lesson 04 · Paddle collisions & bounce angles
 - [ ] Lesson 05 · Goals, scoring & signals
 - [ ] Lesson 06 · Game states & the CPU paddle
 - [ ] Lesson 07 · Polish, win condition & review prep
@@ -175,7 +175,7 @@ GDScript reminds me alot of python, which i have used in work / generated a lot 
 
 ---
 
-## Lesson 04 · Paddle Collisions & Bounce Angles
+## Lesson 04 · Paddle Collisions & Bounce Angles ✅
 
 ### Decisions
 | Decision | Choice | My reasoning |
@@ -238,11 +238,17 @@ Collision layers (milestone 5), from my paper table, with masks as set in the ed
 | Body | Layer | Mask |
 |------|-------|------|
 | Ball | 1 `ball` | 2 `paddles`, 3 `walls` |
-| Paddle | 2 `paddles` | none |
+| Paddle | 2 `paddles` | 1 `ball` |
 | Walls | 3 `walls` | none |
 
 - Paper had paddle and walls masking 1 (ball). Set to none in the editor: the ball does the colliding, and a paddle masking the ball gets blocked when pushed into it.
 - Negative test: unticked paddles from the ball mask, ball passed through both paddles and still bounced off walls. Restored it.
+
+**2026-12-19**
+- Ball got pinned on top of a paddle on top/bottom hits: the paddle teleported (`position +=`) into it. Paddles now move with `move_and_collide` and mask the ball, so they stop at it. This replaces the "mask none" decision above.
+- Bug on the way: `delta` applied twice made the paddle crawl. Apply it once, at the call.
+- Stress test passes. Lesson 04 done (`d2d3799`).
+- Carried over: Ball overrides `speed`/`max_speed` in `main.tscn`; paddle clamps before moving.
 
 ---
 
