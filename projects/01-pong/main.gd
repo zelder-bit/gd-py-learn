@@ -20,4 +20,5 @@ func _on_goal_made(which_goal: String) -> void:
 	player_scored.emit(score_board.duplicate())
 	print('This is the ' + which_goal + ' goal!')
 	print(score_board)
-	$Ball.respawn_ball()
+	$Ball.respawn_ball(which_goal)
+	 

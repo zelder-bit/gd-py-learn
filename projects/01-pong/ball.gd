@@ -23,20 +23,31 @@ func get_left_or_right_paddle() -> String:
 	else:
 		return "right"
 
-func respawn_ball() -> void:
-	speed = initial_speed
+func respawn_ball(server) -> void:
 	set_global_position(Vector2(970.0,447.0))
-	var left_or_right = randi_range(0,1)
-	if left_or_right == 0:
+	speed = initial_speed
+	
+	if (server == 'random'):
+		var left_or_right = randi_range(0,1)
+		if left_or_right == 0:
+			ball_direction = Vector2.from_angle(deg_to_rad(randf_range(125, 235)))
+		else:
+			ball_direction = Vector2.from_angle(deg_to_rad(randf_range(-55, 55)))
+	elif (server == 'left'):
+		ball_velocity = Vector2(0,0)
+		await get_tree().create_timer(1.0).timeout
 		ball_direction = Vector2.from_angle(deg_to_rad(randf_range(125, 235)))
-	else:
+	elif (server == 'right'):
+		ball_velocity = Vector2(0,0)
+		await get_tree().create_timer(1.0).timeout
 		ball_direction = Vector2.from_angle(deg_to_rad(randf_range(-55, 55)))
+		
 	ball_velocity = ball_direction * initial_speed
 
 
 func _ready() -> void:
 	initial_speed = speed
-	respawn_ball()
+	respawn_ball('random')
 	print("This initial Vector2 of ball_velocity is " + str(ball_velocity))
 	print("Initial Angle is: " + str(rad_to_deg(ball_direction.angle())))
 	
