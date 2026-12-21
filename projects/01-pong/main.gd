@@ -10,6 +10,7 @@ var score_board: Dictionary[String, int] = {
 func _ready() -> void:
 	$left_goal.goal_made.connect(_on_goal_made)
 	$right_goal.goal_made.connect(_on_goal_made)
+	player_scored.connect($hud.update_score_board)
 
 func _on_goal_made(which_goal: String) -> void:
 	if (which_goal == 'right'):
@@ -20,7 +21,3 @@ func _on_goal_made(which_goal: String) -> void:
 	print('This is the ' + which_goal + ' goal!')
 	print(score_board)
 	$Ball.respawn_ball()
-		
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

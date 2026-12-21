@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dwwa3gegcb0we" path="res://paddle.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dfrmjb1wdlf7s" path="res://ball.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://v68mfv0p8kvq" path="res://goal.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dymq3nkevpxi1" path="res://hud.tscn" id="6_7mycd"]
 
 [node name="Main" type="Node2D" unique_id=109650123]
 script = ExtResource("1_7mycd")
@@ -39,3 +40,5 @@ goal_side = "right"
 position = Vector2(970, 447)
 speed = 300.0
 max_speed = 1400.0
+
+[node name="hud" parent="." unique_id=1204651263 instance=ExtResource("6_7mycd")]
