@@ -3,7 +3,7 @@
 ## Status
 | Module | Track | Status | Started | Reviewed |
 |---|---|---|---|---|
-| 01 · Pong | Godot | 🟢 In progress (Lesson 05 next) | 2026-10-20 | |
+| 01 · Pong | Godot | 🟢 In progress (Lesson 06 next) | 2026-10-20 | |
 | 02 · Log Analyzer CLI | Python | 🔒 Locked (unlocks after Module 1 review) | | |
 | 03 · Snake | Godot | 🔒 | | |
 | 04 · System Monitor TUI | Python | 🔒 | | |
@@ -16,7 +16,7 @@
 - [x] Lesson 02 · Input & paddles
 - [x] Lesson 03 · The ball: velocity & wall bounces
 - [x] Lesson 04 · Paddle collisions & bounce angles
-- [ ] Lesson 05 · Goals, scoring & signals
+- [x] Lesson 05 · Goals, scoring & signals
 - [ ] Lesson 06 · Game states & the CPU paddle
 - [ ] Lesson 07 · Polish, win condition & review prep
 - [ ] 🔍 Requested code review
@@ -249,6 +249,69 @@ Collision layers (milestone 5), from my paper table, with masks as set in the ed
 - Bug on the way: `delta` applied twice made the paddle crawl. Apply it once, at the call.
 - Stress test passes. Lesson 04 done (`d2d3799`).
 - Carried over: Ball overrides `speed`/`max_speed` in `main.tscn`; paddle clamps before moving.
+
+---
+
+## Lesson 05 · Goals, Scoring & Signals ✅
+
+### Decisions
+| Decision | Choice | My reasoning |
+|---|---|---|
+| Which goal fired | `@export_enum` side on each goal instance, sent as the signal payload | |
+| Signal connections | In code, in `_ready()` | |
+| Score storage | `Dictionary[String, int]` on `Main` | |
+| Score signal payload | A `duplicate()` snapshot of the whole scoreboard | |
+| HUD | Own scene (`hud.tscn`), `CanvasLayer` + anchored `Label`s | |
+| Who waits before the re-serve | Ball (`await` inside `respawn_ball()`) | |
+
+### Session log
+
+**2026-12-19 / 12-20**
+
+> 💬 Logged by Claude from this session's chat and commits (`4a6abb7` → `fe032a8`). Code was read, not run, by me.
+>
+> - **Milestone 1:** goal `Area2D`s replaced the side walls. Their default mask (layer 1, `ball`) means only the ball can trigger them.
+> - **Milestone 2:** first attempt wired the built-in `body_entered` straight to Ball, which respawned itself. Reworked: the goal listens to its own `body_entered` and emits `goal_made(side)`; Main connects to both goals with one handler. Script moved from the instances to `goal.tscn`, and `extends Node` → `extends Area2D`.
+> - **Milestone 3:** Main owns the score. Payload went from "who scored" (would force the HUD to keep its own count) → the live dictionary (passed **by reference**, so a listener could write to the real score) → a `duplicate()` snapshot.
+> - **Milestone 4:** Main connects `player_scored` to the HUD's function; the HUD has no reference to Main. Hyphenated node names renamed to snake_case; labels anchored.
+> - **Milestone 5:** goal → ball parked, velocity zero, ~1 s `await`, serve toward the side that conceded. Also: `respawn_ball()` resets speed to the starting value.
+> - Side trip: the "Godot crash" was xfwm4 not repainting; `xfwm4 --replace` fixed it.
+>
+> **Carried over:**
+> - The ball's `await` can wake up after a restart or state change and serve anyway. Lesson 06's state machine is the place to handle it.
+> - Right paddle top-face hit uses `from_angle(+max_angle)` with no x-flip (points right/down).
+> - Untyped: `server` parameter, `hit_history`, `number_of_bounces`. `hit_history` isn't reset on respawn.
+> - Magic numbers: serve position `Vector2(970, 447)` and the serve angle ranges.
+> - Signal declares plain `Dictionary`; the HUD handler takes `Dictionary[String, int]`.
+
+### Reflection
+
+**1. Draw your "who signals whom" diagram. Which arrows go *up* and which go *down*? Any that you broke?**
+
+Items that are referencing a signal should not be looking upwards, if you are doing that via get_parent, then you are doing it wrong. Such as when we put items into main and I was initially going to put the hud to reference the signal in main, when i could just use main as a signal itself and then reference a function that lived in hud.
+
+> 💬 Right rule, and a good example. The arrows themselves, for the record:
+> - **Up (signals):** goal → Main (`goal_made`). Also goal → itself (`body_entered`).
+> - **Down (calls and connects):** Main → Ball (`respawn_ball()`), Main → goals and HUD (`connect`).
+> - **Main → HUD** is a signal, even though Main *could* call `$hud.update_score_board(...)` directly, since the HUD is its child. The signal costs one line and lets a second listener (sound, a log) subscribe later without touching Main. Both are legitimate.
+> - **Broken, then fixed:** your first milestone 2 wiring connected the goals straight to Ball, a sideways link between siblings. The HUD `$main` connect never got committed.
+
+**2. What bug appeared when the ball sat in the goal during the delay, and how did you stop it?**
+
+I did not run into this.
+
+> 💬 That's because of the order you chose: you **park the ball at centre and zero its velocity first, then wait**. The ball is never inside or moving through a goal during the delay. If you'd awaited first, the ball would keep flying through and past the goal for a second, through whatever is behind it. Your design avoided the bug instead of patching it. The leftover risk is the stale `await` noted above.
+
+**3. How would your design change if there were four goals?**
+
+I would need to add different serve directions, but i believe most things would work similarly.
+
+> 💬 Serve directions, yes. Two places would **break quietly**, though:
+> - Main's flip rule is `if right … else …`. A `top` goal falls into the `else` and gives player 2 a point. An `if`/`else` over two values assumes there are only two; `match` with no catch-all (or an error on unknown sides) fails loudly instead.
+> - `goal_side` is an enum of `left`/`right`, and Main connects each goal by name, one line per goal. With four (or N), connecting every node in a `goal` group in a loop scales better. That's the same group tool you used for paddles.
+>
+> The goal scene itself wouldn't change at all, which shows the signal design is doing its job.
+
 
 ---
 

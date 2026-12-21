@@ -23,7 +23,7 @@ func get_left_or_right_paddle() -> String:
 	else:
 		return "right"
 
-func respawn_ball(server) -> void:
+func respawn_ball(server: String) -> void:
 	set_global_position(Vector2(970.0,447.0))
 	speed = initial_speed
 	
