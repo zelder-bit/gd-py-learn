@@ -6,11 +6,44 @@ var score_board: Dictionary[String, int] = {
 	'player2' : 0
 }
 
+var last_goal : String
+
+enum States {
+	TITLE_SCREEN,
+	BALL_SERVE,
+	BALL_PLAYING,
+	GAME_OVER
+}
+
+var game_state: States = States.BALL_SERVE
+
+func change_state(state: States) -> void:
+	print("Previous State: " + States.find_key(game_state))
+	game_state = state
+	match state:
+		States.TITLE_SCREEN: 
+			pass
+		States.BALL_SERVE:
+			$Ball.respawn_ball(last_goal)
+		States.BALL_PLAYING:
+			pass
+		States.GAME_OVER:
+			pass
+		_: 
+			print("Default")
+	print("New State: " + States.find_key(game_state))
+
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$left_goal.goal_made.connect(_on_goal_made)
 	$right_goal.goal_made.connect(_on_goal_made)
 	player_scored.connect($hud.update_score_board)
+	$Ball.ball_in_play.connect()
+	change_state(game_state)
+	
+
 
 func _on_goal_made(which_goal: String) -> void:
 	if (which_goal == 'right'):
@@ -20,5 +53,7 @@ func _on_goal_made(which_goal: String) -> void:
 	player_scored.emit(score_board.duplicate())
 	print('This is the ' + which_goal + ' goal!')
 	print(score_board)
-	$Ball.respawn_ball(which_goal)
+	last_goal = which_goal
+	# $Ball.respawn_ball(which_goal)
+	change_state(States.BALL_SERVE)
 	 
