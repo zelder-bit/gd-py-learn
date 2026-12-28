@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://yc2wbyvc1dna"]
+
+[node name="game_over" type="CanvasLayer" unique_id=605408162]
+
+[node name="Control" type="Control" parent="." unique_id=1458086026]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=923286741]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=975995159]
+anchors_preset = -1
+anchor_left = 0.35989583
+anchor_top = 0.14907408
+anchor_right = 0.5921875
+anchor_bottom = 0.225
+offset_right = 6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+color = Color(0.94515663, 0.00027492284, 0.83790565, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="game_over" type="Label" parent="." unique_id=709412051]
+anchors_preset = -1
+anchor_left = 0.3578125
+anchor_top = 0.15092592
+anchor_right = 0.5911458
+anchor_bottom = 0.22314815
+theme_override_font_sizes/font_size = 36
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="play_again" type="Label" parent="." unique_id=1537621992]
+anchors_preset = -1
+anchor_left = 0.10572917
+anchor_top = 0.6666667
+anchor_right = 0.4109375
+anchor_bottom = 0.7592593
+theme_override_colors/font_color = Color(1.1792034e-05, 0.8626892, 7.70092e-07, 1)
+theme_override_font_sizes/font_size = 57
+text = "Play Again?"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="quit" type="Label" parent="." unique_id=1922723019]
+anchors_preset = -1
+anchor_left = 0.56614584
+anchor_top = 0.66944444
+anchor_right = 0.87135416
+anchor_bottom = 0.76203704
+theme_override_colors/font_color = Color(0.9615182, 5.0537287e-06, 1.732707e-06, 1)
+theme_override_font_sizes/font_size = 57
+text = "Quit"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

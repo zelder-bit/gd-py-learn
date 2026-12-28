@@ -4,11 +4,16 @@
 [ext_resource type="Script" uid="uid://dnr8pmwomqgsl" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://dwwa3gegcb0we" path="res://paddle.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://dfrmjb1wdlf7s" path="res://ball.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dh3xiphwrh3wy" path="res://title_screen.tscn" id="2_272bh"]
+[ext_resource type="Script" uid="uid://cu3mv8uasj0qu" path="res://title_screen.gd" id="3_5vw27"]
 [ext_resource type="PackedScene" uid="uid://v68mfv0p8kvq" path="res://goal.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dymq3nkevpxi1" path="res://hud.tscn" id="6_7mycd"]
 
 [node name="Main" type="Node2D" unique_id=109650123]
 script = ExtResource("1_7mycd")
+
+[node name="title_screen" parent="." unique_id=1451616473 instance=ExtResource("2_272bh")]
+script = ExtResource("3_5vw27")
 
 [node name="wall_1" parent="." unique_id=574881932 instance=ExtResource("1_1bvp3")]
 position = Vector2(1042, -65)

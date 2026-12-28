@@ -16,7 +16,6 @@ enum States {
 }
 
 func start_game() -> void:
-	
 	pass
 
 var game_state: States
@@ -26,8 +25,8 @@ func change_state(state: States) -> void:
 	game_state = state
 	print("New State: " + States.find_key(game_state))
 	match state:
-		States.TITLE_SCREEN: 
-			pass
+		States.TITLE_SCREEN:
+			$title_screen.visible = true
 		States.BALL_SERVE:
 			$Ball.respawn_ball(last_goal)
 		States.BALL_PLAYING:
@@ -42,11 +41,13 @@ func change_state(state: States) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	change_state(States.TITLE_SCREEN)
+	$title_screen.button_pressed.connect(_on_button_pressed)
 	$left_goal.goal_made.connect(_on_goal_made)
 	$right_goal.goal_made.connect(_on_goal_made)
 	player_scored.connect($hud.update_score_board)
 	$Ball.ball_in_play.connect(_on_ball_in_play)
-	change_state(States.BALL_SERVE)
+	# change_state(States.BALL_SERVE)
 	
 
 
@@ -59,10 +60,12 @@ func _on_goal_made(which_goal: String) -> void:
 	print('This is the ' + which_goal + ' goal!')
 	print(score_board)
 	last_goal = which_goal
-	# $Ball.respawn_ball(which_goal)
 	change_state(States.BALL_SERVE)
 
 func _on_ball_in_play() -> void:
 	#After a ball is served in (respawn ball) -> ball.gd emits ball_in_play(true) which causes this to change state to BALL_PLAYING
 	change_state(States.BALL_PLAYING)
+
+func _on_button_pressed(button: String) -> void:
+	pass
 	 
