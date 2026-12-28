@@ -1,5 +1,5 @@
 extends CharacterBody2D
-signal ball_in_play(in_play: bool)
+signal ball_in_play()
 
 @export_range(50,4000) var speed := 200.0
 @export_range(15, 75, 5) var max_angle := 60.0
@@ -43,15 +43,13 @@ func respawn_ball(server: String) -> void:
 		ball_direction = Vector2.from_angle(deg_to_rad(randf_range(-55, 55)))
 		
 	ball_velocity = ball_direction * initial_speed
-	ball_in_play.emit(true)
+	ball_in_play.emit()
 	
 
 
 func _ready() -> void:
 	initial_speed = speed
-	respawn_ball('random')
-	print("This initial Vector2 of ball_velocity is " + str(ball_velocity))
-	print("Initial Angle is: " + str(rad_to_deg(ball_direction.angle())))
+
 
 func _physics_process(delta: float) -> void:
 	ball_collision = move_and_collide(ball_velocity * delta)
@@ -136,9 +134,3 @@ func _physics_process(delta: float) -> void:
 			number_of_bounces.wall_hit = number_of_bounces.wall_hit + 1
 			number_of_bounces.total	= number_of_bounces.total + 1
 			ball_velocity = ball_velocity.bounce(ball_collision.get_normal())
-		
-		# print / debug shit
-		# print("This is the ball_collider variable: " + str(ball_collider))
-		print("Counter: Paddle # " + str(number_of_bounces.paddle_hit) + 
-			" Wall # " + str(number_of_bounces.wall_hit) + 
-			" Total # " + str(number_of_bounces.total))
