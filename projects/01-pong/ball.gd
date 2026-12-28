@@ -33,6 +33,7 @@ func respawn_ball(server: String) -> void:
 			ball_direction = Vector2.from_angle(deg_to_rad(randf_range(125, 235)))
 		else:
 			ball_direction = Vector2.from_angle(deg_to_rad(randf_range(-55, 55)))
+		await get_tree().create_timer(1.0).timeout
 	elif (server == 'left'):
 		ball_velocity = Vector2(0,0)
 		await get_tree().create_timer(1.0).timeout

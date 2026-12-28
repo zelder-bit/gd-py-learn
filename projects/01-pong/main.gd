@@ -26,8 +26,11 @@ func change_state(state: States) -> void:
 	print("New State: " + States.find_key(game_state))
 	match state:
 		States.TITLE_SCREEN:
+			$hud.visible = false
 			$title_screen.visible = true
 		States.BALL_SERVE:
+			$hud.visible = true
+			$title_screen.visible = false
 			$Ball.respawn_ball(last_goal)
 		States.BALL_PLAYING:
 			pass
@@ -42,7 +45,7 @@ func change_state(state: States) -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	change_state(States.TITLE_SCREEN)
-	$title_screen.button_pressed.connect(_on_button_pressed)
+	$title_screen.main_notification.connect(_on_button_pressed)
 	$left_goal.goal_made.connect(_on_goal_made)
 	$right_goal.goal_made.connect(_on_goal_made)
 	player_scored.connect($hud.update_score_board)
@@ -67,5 +70,10 @@ func _on_ball_in_play() -> void:
 	change_state(States.BALL_PLAYING)
 
 func _on_button_pressed(button: String) -> void:
+	match button:
+		"start_button":
+			change_state(States.BALL_SERVE)
+		"quit_button":
+			get_tree().quit()
 	pass
 	 
