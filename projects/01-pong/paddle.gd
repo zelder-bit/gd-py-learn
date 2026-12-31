@@ -10,12 +10,14 @@ var screen_Size
 var top_height
 var bottom_height
 var paddle_collision : KinematicCollision2D
+var initial_location : Vector2
 
 func _ready() -> void:
 	screen_Size = get_viewport_rect().size
 	paddle_Size = $paddle_shape.size.y
 	top_height = (0.5 * paddle_Size)
 	bottom_height = screen_Size.y - (.5 * paddle_Size)
+	initial_location = self.position
 	
 	
 func _process(delta: float) -> void:

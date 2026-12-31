@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://yc2wbyvc1dna"]
 
+[ext_resource type="Script" uid="uid://cya1h6hpsfdd4" path="res://game_over.gd" id="1_y26ei"]
+
 [node name="game_over" type="CanvasLayer" unique_id=605408162]
+script = ExtResource("1_y26ei")
 
 [node name="Control" type="Control" parent="." unique_id=1458086026]
 layout_mode = 3
@@ -42,28 +45,37 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="play_again" type="Label" parent="." unique_id=1537621992]
+[node name="play_again" type="Button" parent="." unique_id=1386458879]
 anchors_preset = -1
-anchor_left = 0.10572917
-anchor_top = 0.6666667
-anchor_right = 0.4109375
-anchor_bottom = 0.7592593
-theme_override_colors/font_color = Color(1.1792034e-05, 0.8626892, 7.70092e-07, 1)
-theme_override_font_sizes/font_size = 57
+anchor_left = 0.12604167
+anchor_top = 0.65
+anchor_right = 0.44895834
+anchor_bottom = 0.7824074
+theme_override_colors/font_color = Color(7.2677435e-06, 0.75430113, 1.1551381e-06, 1)
+theme_override_font_sizes/font_size = 46
 text = "Play Again?"
-horizontal_alignment = 1
-vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="quit" type="Label" parent="." unique_id=1922723019]
+[node name="quit_button" type="Button" parent="." unique_id=1588160741]
 anchors_preset = -1
-anchor_left = 0.56614584
-anchor_top = 0.66944444
-anchor_right = 0.87135416
-anchor_bottom = 0.76203704
-theme_override_colors/font_color = Color(0.9615182, 5.0537287e-06, 1.732707e-06, 1)
-theme_override_font_sizes/font_size = 57
+anchor_left = 0.5484375
+anchor_top = 0.64537036
+anchor_right = 0.871875
+anchor_bottom = 0.78055555
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 46
 text = "Quit"
+metadata/_edit_use_anchors_ = true
+
+[node name="Winner" type="Label" parent="." unique_id=940980161]
+anchors_preset = -1
+anchor_left = 0.32864583
+anchor_top = 0.31203705
+anchor_right = 0.6432292
+anchor_bottom = 0.4
+theme_override_colors/font_color = Color(2.0696223e-06, 0.6003051, 0.39153072, 1)
+theme_override_font_sizes/font_size = 46
+text = "WINNER"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true

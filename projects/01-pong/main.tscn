@@ -8,11 +8,13 @@
 [ext_resource type="Script" uid="uid://cu3mv8uasj0qu" path="res://title_screen.gd" id="3_5vw27"]
 [ext_resource type="PackedScene" uid="uid://v68mfv0p8kvq" path="res://goal.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dymq3nkevpxi1" path="res://hud.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://yc2wbyvc1dna" path="res://game_over.tscn" id="9_kek77"]
 
 [node name="Main" type="Node2D" unique_id=109650123]
 script = ExtResource("1_7mycd")
 
 [node name="title_screen" parent="." unique_id=1451616473 instance=ExtResource("2_272bh")]
+visible = false
 script = ExtResource("3_5vw27")
 
 [node name="wall_1" parent="." unique_id=574881932 instance=ExtResource("1_1bvp3")]
@@ -47,3 +49,6 @@ speed = 300.0
 max_speed = 1400.0
 
 [node name="hud" parent="." unique_id=1204651263 instance=ExtResource("6_7mycd")]
+
+[node name="game_over" parent="." unique_id=605408162 instance=ExtResource("9_kek77")]
+visible = false
